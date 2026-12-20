@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dqcheck"
+version = "0.1.0"
+description = "Fast data-quality checks for CSV/Excel files, with a readable report and CI-friendly exit codes."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+dependencies = ["pandas>=1.5"]
+keywords = ["data quality", "data validation", "csv", "analytics", "etl"]
+
+[project.optional-dependencies]
+excel = ["openpyxl"]
+dev = ["pytest"]
+
+[project.scripts]
+dqcheck = "dqcheck.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
